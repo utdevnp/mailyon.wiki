@@ -1,205 +1,155 @@
-# Email Components
+# 🧩 Components
 
-Mailyon provides 8 pre-built email components that you can drag and drop to create professional email templates. Each component is fully customizable and designed for email marketing best practices.
+Mailyon provides **8 ready-to-use email components** that you can drag and drop to build your emails. Each component is fully customizable through the inspector panel.
 
-## Component Overview
+## 📋 Available Components
 
-| Component | Purpose | Best For |
-|-----------|---------|----------|
-| **Header** | Company branding and navigation | Logo, company name, navigation |
-| **Text** | Rich text content | Paragraphs, headings, announcements |
-| **Image** | Visual content | Product photos, banners, illustrations |
-| **Button** | Call-to-action | "Shop Now", "Learn More", "Sign Up" |
-| **Divider** | Visual separation | Section breaks, content organization |
-| **Footer** | Contact information | Company details, social links, unsubscribe |
-| **Spacer** | Layout spacing | Vertical spacing between sections |
-| **Social Media** | Social platform links | Facebook, Twitter, Instagram, LinkedIn |
+| Component | What You Can Do | Default Behavior |
+|-----------|----------------|------------------|
+| **Header** | Add logo, company name, tagline | Shows logo and text with white background |
+| **Text** | Write paragraphs, headings, content | Displays text with standard formatting |
+| **Image** | Add photos, graphics, banners | Shows image with responsive sizing |
+| **Button** | Create call-to-action buttons | Blue button with white text |
+| **Divider** | Add horizontal lines and separators | Thin gray line across the width |
+| **Footer** | Add contact info and social links | Company details with social icons |
+| **Spacer** | Add vertical spacing between sections | 20px height spacing |
+| **Social Media** | Add social platform icons | Facebook, Twitter, Instagram icons |
 
-## Header Component
+## 🎯 Header Component
 
-Perfect for company branding and navigation.
+**What it does**: Creates a professional header section with your company branding.
 
-### Properties You Can Customize
+**What you can customize**:
+- **Company Name** - Add your business name
+- **Tagline** - Add a subtitle or description
 - **Logo** - Upload your company logo
-- **Title** - Company or campaign name
-- **Subtitle** - Tagline or description
-- **Colors** - Background and text colors
-- **Visibility** - Show/hide logo, title, or subtitle
+- **Logo Size** - Make it bigger or smaller
+- **Background Color** - Change the header background
+- **Text Color** - Change the color of your text
+- **Show/Hide Elements** - Toggle logo, title, or subtitle visibility
+- **Spacing** - Adjust padding around the content
 
-### Example Usage
-```tsx
-// The component will automatically include these properties
-// when you drag it from the component library
-const headerComponent = {
-  type: 'header',
-  props: {
-    logo: 'https://yourcompany.com/logo.png',
-    title: 'Your Company',
-    subtitle: 'Professional Solutions',
-    backgroundColor: '#3b82f6',
-    textColor: '#ffffff'
-  }
-};
-```
+**Default behavior**: Shows a white background with black text, ready for your content.
 
-## Text Component
+## 📝 Text Component
 
-Add rich text content to your emails.
+**What it does**: Displays text content like paragraphs, headings, and descriptions.
 
-### Properties You Can Customize
-- **Content** - Your text content
-- **Font Size** - Text size (12px to 24px)
-- **Font Weight** - Normal, bold, or light
-- **Alignment** - Left, center, or right
-- **Colors** - Text and background colors
-- **Line Height** - Spacing between lines
+**What you can customize**:
+- **Content** - Write your text directly
+- **Text Color** - Choose any color for your text
+- **Background Color** - Add a colored background
+- **Alignment** - Left, center, or right align text
+- **Spacing** - Adjust padding around the text
 
-### Best Practices
-- Keep paragraphs short (2-3 sentences)
-- Use bullet points for lists
-- Make important text bold
-- Use center alignment for headlines
+**Default behavior**: Shows black text on transparent background, left-aligned.
 
-## Image Component
+## 🖼️ Image Component
 
-Add visual content to your emails.
+**What it does**: Adds images, photos, or graphics to your email.
 
-### Properties You Can Customize
-- **Image Source** - URL to your image
-- **Alt Text** - Description for accessibility
-- **Dimensions** - Width and height
-- **Alignment** - Left, center, or right
-- **Border Radius** - Rounded corners
+**What you can customize**:
+- **Image URL** - Add link to your image
+- **Alt Text** - Add description for accessibility
+- **Width & Height** - Resize your image
+- **Alignment** - Center, left, or right align
+- **Background Color** - Add colored background
+- **Spacing** - Adjust padding around image
 
-### Best Practices
-- Use high-quality images (but optimize for web)
-- Always include alt text for accessibility
-- Keep images under 1MB for fast loading
-- Use center alignment for hero images
+**Default behavior**: Shows placeholder until you add an image URL.
 
-## Button Component
+## 🔘 Button Component
 
-Create compelling call-to-action buttons.
+**What it does**: Creates clickable call-to-action buttons.
 
-### Properties You Can Customize
-- **Button Text** - Your call-to-action text
-- **Link URL** - Where the button leads
-- **Colors** - Background and text colors
-- **Border Radius** - Button shape
-- **Padding** - Button size
-- **Font Size** - Text size
+**What you can customize**:
+- **Button Text** - Write your call-to-action
+- **Button Color** - Choose any background color
+- **Text Color** - Change the text color
+- **Button Size** - Small, medium, or large padding
+- **Alignment** - Center, left, or right align
+- **Spacing** - Adjust padding around button
 
-### Best Practices
-- Use action words: "Shop Now", "Learn More", "Get Started"
-- Make buttons prominent with contrasting colors
-- Keep button text short and clear
-- Test all links before sending
+**Default behavior**: Blue button with white text, centered.
 
-## Divider Component
+## ➖ Divider Component
 
-Add visual separation between sections.
+**What it does**: Adds horizontal lines to separate sections.
 
-### Properties You Can Customize
-- **Color** - Line color
-- **Height** - Line thickness
-- **Margins** - Spacing around the divider
+**What you can customize**:
+- **Line Color** - Choose any color
+- **Line Height** - Make it thicker or thinner
+- **Background Color** - Add colored background
+- **Spacing** - Adjust margins above and below
 
-### Best Practices
-- Use subtle colors (light gray)
-- Add spacing above and below
-- Use sparingly to avoid clutter
+**Default behavior**: Thin gray line across the full width.
 
-## Footer Component
+## 🦶 Footer Component
 
-Include company information and legal requirements.
+**What it does**: Creates a professional footer with contact information and social links.
 
-### Properties You Can Customize
-- **Company Name** - Your business name
-- **Address** - Physical address
-- **Phone** - Contact number
-- **Email** - Contact email
-- **Social Links** - Social media profiles
-- **Unsubscribe** - Unsubscribe link and text
+**What you can customize**:
+- **Company Name** - Add your business name
+- **Address** - Add your physical address
+- **Phone** - Add contact number
+- **Email** - Add contact email
+- **Social Links** - Add Facebook, Twitter, Instagram, LinkedIn
+- **Unsubscribe Text** - Add unsubscribe link
+- **Background Color** - Change footer background
+- **Text Colors** - Different colors for company name, contact info, social links, unsubscribe
+- **Spacing** - Adjust padding around content
 
-### Best Practices
-- Always include unsubscribe link
-- Add your physical address (required by law)
-- Include social media links
-- Keep footer information up to date
+**Default behavior**: Gray background with company info and social icons.
 
-## Spacer Component
+## 📏 Spacer Component
 
-Control vertical spacing in your emails.
+**What it does**: Adds vertical space between other components.
 
-### Properties You Can Customize
-- **Height** - Amount of vertical space
+**What you can customize**:
+- **Height** - Choose from small (10px), medium (20px), large (40px), or custom
+- **Background Color** - Add colored background (optional)
 
-### Best Practices
-- Use for breathing room between sections
-- Don't overuse - too much spacing looks unprofessional
-- Test on mobile devices
+**Default behavior**: 20px transparent spacing.
 
-## Social Media Component
+## 📱 Social Media Component
 
-Add social media links to your emails.
+**What it does**: Adds social media platform icons and links.
 
-### Properties You Can Customize
-- **Platforms** - Which social networks to include
-- **Alignment** - Horizontal or vertical layout
-- **Icon Size** - Size of social media icons
-- **Spacing** - Space between icons
+**What you can customize**:
+- **Platforms** - Add/remove Facebook, Twitter, Instagram, LinkedIn, YouTube
+- **Icon Size** - Make icons bigger or smaller
+- **Spacing** - Adjust space between icons
+- **Alignment** - Center, left, or right align
+- **Background Color** - Add colored background
+- **Spacing** - Adjust padding around icons
 
-### Best Practices
-- Include your most active social platforms
-- Use horizontal layout for most emails
-- Keep icon sizes consistent
-- Link to your actual social profiles
+**Default behavior**: Shows Facebook, Twitter, and Instagram icons, centered.
 
-## Component Combinations
+## 🎨 Inspector Panel
 
-### Email Marketing Campaign
-```
-Header (logo + title)
-Text (campaign message)
-Image (product photo)
-Button (call-to-action)
-Divider
-Footer (company info + social)
-```
+When you select any component, the **Inspector Panel** on the right shows all the customization options. You can:
 
-### Newsletter
-```
-Header (newsletter title)
-Text (welcome message)
-Image (featured article)
-Text (article summary)
-Button (read more)
-Spacer
-Social Media (social links)
-Footer (unsubscribe)
-```
+- **Edit text content** directly in input fields
+- **Change colors** using the color picker
+- **Adjust sizes** with number inputs
+- **Toggle visibility** of different elements
+- **Modify spacing** and alignment
+- **Preview changes** in real-time
 
-### Transactional Email
-```
-Header (company logo)
-Text (order confirmation)
-Text (order details)
-Button (track order)
-Footer (contact info)
-```
+## 💡 Pro Tips
 
-## Tips for Better Emails
+- **Start with Header** - Add your logo and company name first
+- **Use Spacers** - Add space between sections for better readability
+- **Consistent Colors** - Use your brand colors throughout
+- **Test on Mobile** - Use the mobile preview to check responsiveness
+- **Save Templates** - Export your designs as JSON to reuse later
 
-1. **Start with a clear header** - Include your logo and company name
-2. **Use compelling images** - Visual content gets more engagement
-3. **Write clear copy** - Keep text concise and scannable
-4. **Include strong CTAs** - Make it obvious what you want readers to do
-5. **End with a footer** - Include contact info and unsubscribe link
-6. **Test on mobile** - Most emails are read on mobile devices
-7. **Keep it simple** - Don't overcrowd your email with too many elements
+## 🚀 Getting Started
 
-## Next Steps
+1. **Drag a component** from the left panel to the center canvas
+2. **Click on the component** to select it
+3. **Use the Inspector** on the right to customize
+4. **Preview your changes** in real-time
+5. **Export your email** when ready
 
-- **[Hooks](Hooks)** - Learn how to control components programmatically
-- **[Examples](Examples)** - See real-world email templates
-- **[Integration](Integration)** - Customize the builder for your needs
+Each component is designed to work perfectly in all email clients, so your emails will look great everywhere!

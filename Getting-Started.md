@@ -1,212 +1,186 @@
-# Getting Started
+# 🚀 Getting Started
 
-Get up and running with Mailyon in minutes. This guide will help you integrate the email template builder into your React application.
+Welcome to Mailyon! This guide will help you get up and running quickly with the email template builder.
 
-## Prerequisites
+## 📋 What You Need
 
-- **React 16.8+** (for hooks support)
-- **Node.js 16+**
-- **Tailwind CSS** (for styling)
+Before you start, make sure you have:
+- **Node.js** 16 or higher
+- **React** project (version 16.8 or higher)
+- **npm** or **yarn** package manager
 
-## Installation
+## 📦 Installation
 
-### 1. Install Mailyon
+### **Step 1: Install Mailyon**
 ```bash
 npm install mailyon
 ```
 
-### 2. Install Peer Dependencies
+### **Step 2: Install Required Dependencies**
 ```bash
 npm install react-dnd react-dnd-html5-backend
 ```
 
-### 3. Setup Tailwind CSS
-```bash
-npm install tailwindcss
-```
+## 🎯 Quick Start
 
-Add to your CSS file:
-```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-```
-
-## Basic Integration
-
-### Simple Integration
+### **Basic Usage**
 ```tsx
 import { EmailTemplateBuilder } from 'mailyon';
 
-function MyEmailApp() {
+function MyApp() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <h1 className="text-2xl font-bold">My Email Platform</h1>
-        </div>
-      </header>
-      
+    <div style={{ height: '100vh' }}>
       <EmailTemplateBuilder />
     </div>
   );
 }
 ```
 
-### With Custom Controls
+That's it! You now have a fully functional email template builder.
+
+## 🎨 How to Use the Builder
+
+### **1. Add Components**
+- **Drag components** from the left panel to the center canvas
+- **8 components available**: Header, Text, Image, Button, Divider, Footer, Spacer, Social Media
+
+### **2. Customize Components**
+- **Click any component** to select it
+- **Use the Inspector panel** on the right to customize
+- **See changes instantly** in the preview
+
+### **3. Preview Your Email**
+- **Use the tabs** at the top: Editor, Desktop, Mobile
+- **Test responsiveness** by switching between views
+- **Make adjustments** as needed
+
+### **4. Export Your Email**
+- **Click the Export tab** in the right panel
+- **Copy the code** or download files
+- **Get HTML, MJML, or JSON** formats
+
+## 🧩 Component Library
+
+### **Left Panel - Component Library**
+- **Header** - Add logo, company name, tagline
+- **Text** - Write paragraphs and headings
+- **Image** - Add photos and graphics
+- **Button** - Create call-to-action buttons
+- **Divider** - Add horizontal lines
+- **Footer** - Add contact info and social links
+- **Spacer** - Add vertical spacing
+- **Social Media** - Add social platform icons
+
+### **Center Panel - Builder Canvas**
+- **Drag & Drop** components here
+- **Real-time preview** of your email
+- **Responsive design** testing
+- **Component selection** and editing
+
+### **Right Panel - Inspector**
+- **Template Settings** - Global email settings
+- **Component Properties** - Customize selected component
+- **Export Options** - Get your email code
+
+## 🎨 Customization Options
+
+### **Template Settings**
+- **Email Width** - Set the overall width (default: 700px)
+- **Background Color** - Choose email background color
+- **Font Family** - Select font for your email
+
+### **Component Properties**
+Each component has different customization options:
+- **Colors** - Background, text, border colors
+- **Text Content** - Edit text directly
+- **Sizing** - Width, height, padding
+- **Alignment** - Left, center, right
+- **Visibility** - Show/hide elements
+
+## 📱 Responsive Design
+
+### **Desktop Preview**
+- **Full-width view** of your email
+- **Desktop email client** appearance
+- **Perfect for** most email clients
+
+### **Mobile Preview**
+- **Mobile-optimized** view
+- **Responsive layout** testing
+- **Mobile email client** appearance
+
+## 💾 Saving and Loading
+
+### **Export Options**
+- **JSON** - Save your template structure
+- **MJML** - Get MJML markup
+- **HTML** - Get final HTML code
+
+### **Template Management**
+- **Save templates** for reuse
+- **Load existing** templates
+- **Share templates** with your team
+
+## 🚀 Advanced Usage
+
+### **Using Hooks**
 ```tsx
-import { EmailTemplateBuilder, useEmailExport } from 'mailyon';
+import { useEmailTemplateBuilder, useEmailExport } from 'mailyon';
 
-function EmailBuilderWithControls() {
-  const { exportAsHTML, downloadHTML } = useEmailExport();
-
-  const handleExport = () => {
-    const html = exportAsHTML();
-    console.log('Generated HTML:', html);
-  };
-
-  const handleDownload = () => {
-    downloadHTML('my-email-template.html');
-  };
-
-  return (
-    <div>
-      <div className="bg-white shadow-sm border-b p-4">
-        <div className="flex justify-between items-center">
-          <h1 className="text-xl font-semibold">Email Builder</h1>
-          <div className="space-x-3">
-            <button 
-              onClick={handleExport}
-              className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-            >
-              Export HTML
-            </button>
-            <button 
-              onClick={handleDownload}
-              className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
-            >
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-      
-      <EmailTemplateBuilder />
-    </div>
-  );
-}
-```
-
-## Common Use Cases
-
-### Email Marketing Platform
-```tsx
-function MarketingPlatform() {
-  const [campaigns, setCampaigns] = useState([]);
+function MyApp() {
+  const { template, addComponent } = useEmailTemplateBuilder();
   const { exportAsHTML } = useEmailExport();
-
-  const saveCampaign = async () => {
+  
+  const handleSave = () => {
     const html = exportAsHTML();
-    // Save to your backend
-    await fetch('/api/campaigns', {
-      method: 'POST',
-      body: JSON.stringify({ html, name: 'New Campaign' })
-    });
+    // Save or send your email
   };
-
-  return (
-    <div>
-      <EmailTemplateBuilder />
-      <button onClick={saveCampaign}>Save Campaign</button>
-    </div>
-  );
+  
+  return <EmailTemplateBuilder />;
 }
 ```
 
-### Newsletter Builder
-```tsx
-function NewsletterBuilder() {
-  const { template, createNewTemplate } = useEmailTemplateManager();
-
-  const startNewsletter = () => {
-    createNewTemplate('Weekly Newsletter');
-  };
-
-  return (
-    <div>
-      <div className="p-4 bg-white border-b">
-        <button 
-          onClick={startNewsletter}
-          className="px-4 py-2 bg-purple-600 text-white rounded"
-        >
-          New Newsletter
-        </button>
-      </div>
-      <EmailTemplateBuilder />
-    </div>
-  );
-}
-```
-
-## Styling & Customization
-
-### Custom Styling
+### **Custom Styling**
 ```tsx
 <EmailTemplateBuilder 
-  className="my-custom-builder"
-  style={{ 
-    backgroundColor: '#f8f9fa',
-    borderRadius: '12px'
-  }}
+  className="my-custom-class"
+  style={{ height: '800px' }}
 />
 ```
 
-### Conditional Rendering
-```tsx
-function ConditionalBuilder() {
-  const [isEditing, setIsEditing] = useState(false);
+## 🔧 Troubleshooting
 
-  return (
-    <div>
-      {isEditing ? (
-        <EmailTemplateBuilder />
-      ) : (
-        <div className="p-8 text-center">
-          <h2 className="text-2xl font-bold mb-4">Email Templates</h2>
-          <button 
-            onClick={() => setIsEditing(true)}
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg"
-          >
-            Create New Template
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-```
+### **Common Issues**
 
-## Next Steps
+**Components not dragging?**
+- Make sure you have `react-dnd` and `react-dnd-html5-backend` installed
+- Check that your React version is 16.8 or higher
 
-- **[Components](Components)** - Learn about available email components
-- **[Hooks](Hooks)** - Understand programmatic control
-- **[Examples](Examples)** - See real-world implementations
+**Styling issues?**
+- The builder uses Tailwind CSS classes
+- Make sure Tailwind is available in your project
 
-## Troubleshooting
+**Export not working?**
+- Check browser console for errors
+- Make sure all components have valid properties
 
-### Drag & Drop Not Working
-Make sure you have the required dependencies:
-```bash
-npm install react-dnd react-dnd-html5-backend
-```
+### **Browser Support**
+- **Chrome** 80+
+- **Firefox** 75+
+- **Safari** 13+
+- **Edge** 80+
 
-### Styling Issues
-Ensure Tailwind CSS is properly configured and imported in your project.
+## 📚 Next Steps
 
-### TypeScript Errors
-Make sure you're using compatible versions of React and TypeScript.
+1. **Try the live demo** at [utdevnp.github.io/mailyon](https://utdevnp.github.io/mailyon)
+2. **Read the Components guide** to learn about each component
+3. **Check out Examples** for real-world use cases
+4. **Explore Hooks** for advanced integration
 
-## Need Help?
+## 🆘 Need Help?
 
-- **[GitHub Issues](https://github.com/utdevnp/mailyon/issues)** - Report bugs or ask questions
-- **[Live Demo](https://utdevnp.github.io/mailyon/)** - See it in action
+- **GitHub Issues** - Report bugs or request features
+- **Documentation** - Browse the wiki for detailed guides
+- **Live Demo** - Try it out before integrating
+
+Happy building! 🎉
