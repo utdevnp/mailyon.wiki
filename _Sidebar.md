@@ -1,3 +1,5 @@
+# Email Template Builder
+
 ## 🚀 Getting Started
 - [Home](Home)
 - [Installation](Getting-Started)

@@ -1,3 +1,5 @@
+# 🧩 Components
+
 The Email Template Builder provides **8 pre-built, fully functional email components**. Each component is designed for specific use cases and comes with comprehensive customization options.
 
 ## 📋 Component Overview

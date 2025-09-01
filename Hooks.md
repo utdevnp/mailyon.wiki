@@ -1,3 +1,5 @@
+# 🪝 Hooks
+
 The Email Template Builder provides **3 custom React hooks** that give you complete programmatic control over the email template building process.
 
 ## 📋 Hooks Overview

@@ -1,3 +1,5 @@
+# 💡 Examples
+
 This page contains real-world examples and use cases for the Email Template Builder.
 
 ## 🚀 Basic Examples
