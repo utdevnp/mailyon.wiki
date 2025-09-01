@@ -1,275 +1,278 @@
 # Real-World Examples
 
-See how Mailyon is used in real applications. These examples show practical implementations for common email marketing scenarios.
+See how Mailyon is used in real applications. These examples show practical implementations using the actual available functionality.
 
-## Complete React Component Example
+## Basic Integration
 
-A full-featured email builder component with state management and save functionality.
+Simple drop-in usage of the email template builder.
 
 ```tsx
-import React, { useState } from 'react';
-import { EmailTemplateBuilder, useEmailExport } from 'mailyon';
+import { EmailTemplateBuilder } from 'mailyon';
 
-function EmailBuilderApp() {
-  const [isBuilderOpen, setIsBuilderOpen] = useState(true);
-  const [savedEmails, setSavedEmails] = useState([]);
-  
-  const handleSaveEmail = () => {
-    // Your save logic here
-    console.log('Email saved!');
-    // Add to saved emails list
-    setSavedEmails([...savedEmails, { id: Date.now(), name: 'New Email' }]);
-  };
-
-  const handleToggleBuilder = () => {
-    setIsBuilderOpen(!isBuilderOpen);
-  };
-
+function MyEmailApp() {
   return (
-    <div className="email-builder-app">
-      <header className="app-header bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <h1 className="text-xl font-semibold text-gray-900">
-              Email Template Builder
-            </h1>
-            <div className="flex space-x-4">
-              <button 
-                onClick={handleToggleBuilder}
-                className="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
-              >
-                {isBuilderOpen ? 'Hide Builder' : 'Show Builder'}
-              </button>
-              <button 
-                onClick={handleSaveEmail}
-                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-              >
-                Save Email
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-      
-      <main className="app-content">
-        {isBuilderOpen && (
-          <EmailTemplateBuilder 
-            className="builder-container"
-            style={{ height: 'calc(100vh - 80px)' }}
-          />
-        )}
-        
-        {!isBuilderOpen && (
-          <div className="flex items-center justify-center h-96">
-            <div className="text-center">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-                Builder Hidden
-              </h2>
-              <p className="text-gray-600 mb-4">
-                Click "Show Builder" to start creating your email template.
-              </p>
-              <button 
-                onClick={handleToggleBuilder}
-                className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-              >
-                Show Builder
-              </button>
-            </div>
-          </div>
-        )}
-      </main>
+    <div className="min-h-screen bg-gray-50">
+      <div className="bg-white shadow-sm border-b p-4">
+        <h1 className="text-xl font-semibold">My Email Builder</h1>
+      </div>
+      <EmailTemplateBuilder />
     </div>
   );
 }
-
-export default EmailBuilderApp;
 ```
 
-## Email Marketing Platform
+## Template Management with Local Storage
 
-A complete email marketing platform with campaign management.
+Save and load templates using browser localStorage.
+
+```tsx
+import { EmailTemplateBuilder, useEmailTemplateBuilder, useEmailExport, useEmailTemplateManager } from 'mailyon';
+
+function TemplateManager() {
+  const { template, addComponent } = useEmailTemplateBuilder();
+  const { exportAsJSON, exportAsHTML, downloadHTML } = useEmailExport();
+  const { createNewTemplate, loadTemplateFromJSON, saveTemplateToStorage, loadTemplateFromStorage } = useEmailTemplateManager();
+
+  const saveTemplate = () => {
+    // Save to localStorage
+    saveTemplateToStorage('myTemplate');
+    alert('Template saved to browser storage!');
+  };
+
+  const loadTemplate = () => {
+    // Load from localStorage
+    const success = loadTemplateFromStorage('myTemplate');
+    if (success) {
+      alert('Template loaded from browser storage!');
+    } else {
+      alert('No template found in storage.');
+    }
+  };
+
+  const downloadTemplate = () => {
+    downloadHTML('my-email-template.html');
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="bg-white shadow-sm border-b p-4">
+        <div className="flex justify-between items-center">
+          <h1 className="text-xl font-semibold">Template Manager</h1>
+          <div className="space-x-3">
+            <button 
+              onClick={saveTemplate}
+              className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+            >
+              Save Template
+            </button>
+            <button 
+              onClick={loadTemplate}
+              className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+              Load Template
+            </button>
+            <button 
+              onClick={downloadTemplate}
+              className="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700"
+            >
+              Download HTML
+            </button>
+            <button 
+              onClick={() => createNewTemplate()}
+              className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700"
+            >
+              New Template
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <EmailTemplateBuilder />
+    </div>
+  );
+}
+```
+
+## Programmatic Component Addition
+
+Add components programmatically using the hooks.
 
 ```tsx
 import { EmailTemplateBuilder, useEmailTemplateBuilder, useEmailExport } from 'mailyon';
 
-function EmailMarketingPlatform() {
-  const [campaigns, setCampaigns] = useState([]);
-  const [currentCampaign, setCurrentCampaign] = useState(null);
-  const { template, addComponent } = useEmailTemplateBuilder();
-  const { exportAsHTML } = useEmailExport();
-
-  const saveCampaign = async () => {
-    const html = exportAsHTML();
-    const campaign = {
-      id: Date.now(),
-      name: template.name || 'Untitled Campaign',
-      html,
-      template: template,
-      createdAt: new Date().toISOString(),
-      status: 'draft'
-    };
-
-    try {
-      await fetch('/api/campaigns', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(campaign)
-      });
-      
-      setCampaigns([...campaigns, campaign]);
-      alert('Campaign saved successfully!');
-    } catch (error) {
-      console.error('Failed to save campaign:', error);
-    }
-  };
-
-  const loadCampaign = (campaign) => {
-    setCurrentCampaign(campaign);
-    // Load template into builder
-    loadTemplateFromObject(campaign.template);
-  };
-
-  return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Campaign List Sidebar */}
-      <div className="fixed left-0 top-0 w-64 h-full bg-white shadow-lg overflow-y-auto">
-        <div className="p-4 border-b">
-          <h2 className="text-lg font-semibold">Campaigns</h2>
-          <button 
-            onClick={() => setCurrentCampaign(null)}
-            className="mt-2 px-3 py-1 bg-blue-600 text-white text-sm rounded"
-          >
-            New Campaign
-          </button>
-        </div>
-        
-        <div className="p-4">
-          {campaigns.map(campaign => (
-            <div 
-              key={campaign.id}
-              onClick={() => loadCampaign(campaign)}
-              className="p-3 border rounded cursor-pointer hover:bg-gray-50 mb-2"
-            >
-              <h3 className="font-medium">{campaign.name}</h3>
-              <p className="text-sm text-gray-500">
-                {new Date(campaign.createdAt).toLocaleDateString()}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="ml-64">
-        <div className="bg-white shadow-sm border-b p-4">
-          <div className="flex justify-between items-center">
-            <h1 className="text-xl font-semibold">
-              {currentCampaign ? currentCampaign.name : 'New Campaign'}
-            </h1>
-            <div className="space-x-3">
-              <button 
-                onClick={saveCampaign}
-                className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
-              >
-                Save Campaign
-              </button>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-                Send Test
-              </button>
-            </div>
-          </div>
-        </div>
-        
-        <EmailTemplateBuilder />
-      </div>
-    </div>
-  );
-}
-```
-
-## Newsletter Builder
-
-A newsletter creation tool with template management.
-
-```tsx
-function NewsletterBuilder() {
-  const [newsletters, setNewsletters] = useState([]);
-  const { template, createNewTemplate } = useEmailTemplateBuilder();
+function ProgrammaticBuilder() {
+  const { template, addComponent, createNewTemplate } = useEmailTemplateBuilder();
   const { exportAsHTML, downloadHTML } = useEmailExport();
 
-  const createNewsletter = () => {
-    createNewTemplate('Weekly Newsletter');
-    
-    // Add newsletter components automatically
+  const addHeader = () => {
     addComponent({
       id: Math.random().toString(36).substr(2, 9),
       type: 'header',
       props: {
-        title: 'Weekly Newsletter',
-        subtitle: 'Stay updated with our latest news',
-        backgroundColor: '#1f2937',
-        textColor: '#ffffff'
-      },
-      children: [],
-      style: {}
-    });
-
-    addComponent({
-      id: Math.random().toString(36).substr(2, 9),
-      type: 'text',
-      props: {
-        content: 'Welcome to our weekly newsletter! Here\'s what\'s new this week.',
-        fontSize: '18px',
-        textAlign: 'center',
-        color: '#374151'
+        title: 'My Company',
+        subtitle: 'Professional Email Templates',
+        backgroundColor: '#3b82f6',
+        textColor: '#ffffff',
+        padding: '20px'
       },
       children: [],
       style: {}
     });
   };
 
-  const sendNewsletter = async () => {
-    const html = exportAsHTML();
+  const addTextBlock = () => {
+    addComponent({
+      id: Math.random().toString(36).substr(2, 9),
+      type: 'text',
+      props: {
+        content: 'This is a sample text block added programmatically. You can customize the content, styling, and formatting.',
+        fontSize: '16px',
+        textAlign: 'left',
+        color: '#374151',
+        padding: '15px'
+      },
+      children: [],
+      style: {}
+    });
+  };
+
+  const addButton = () => {
+    addComponent({
+      id: Math.random().toString(36).substr(2, 9),
+      type: 'button',
+      props: {
+        text: 'Click Here',
+        url: 'https://example.com',
+        backgroundColor: '#059669',
+        textColor: '#ffffff',
+        borderRadius: '8px',
+        padding: '12px 24px',
+        fontSize: '16px'
+      },
+      children: [],
+      style: {}
+    });
+  };
+
+  const createNewsletterTemplate = () => {
+    createNewTemplate('Newsletter Template');
     
-    try {
-      await fetch('/api/newsletters/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          html, 
-          subject: template.name,
-          recipients: 'all_subscribers'
-        })
-      });
-      alert('Newsletter sent successfully!');
-    } catch (error) {
-      console.error('Failed to send newsletter:', error);
-    }
+    // Add header
+    addHeader();
+    
+    // Add text block
+    addTextBlock();
+    
+    // Add button
+    addButton();
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-white shadow-sm border-b p-4">
         <div className="flex justify-between items-center">
-          <h1 className="text-xl font-semibold">Newsletter Builder</h1>
+          <h1 className="text-xl font-semibold">Programmatic Builder</h1>
           <div className="space-x-3">
             <button 
-              onClick={createNewsletter}
-              className="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700"
+              onClick={addHeader}
+              className="px-3 py-2 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
             >
-              New Newsletter
+              Add Header
             </button>
             <button 
-              onClick={() => downloadHTML('newsletter.html')}
-              className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+              onClick={addTextBlock}
+              className="px-3 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700"
+            >
+              Add Text
+            </button>
+            <button 
+              onClick={addButton}
+              className="px-3 py-2 bg-purple-600 text-white text-sm rounded hover:bg-purple-700"
+            >
+              Add Button
+            </button>
+            <button 
+              onClick={createNewsletterTemplate}
+              className="px-3 py-2 bg-orange-600 text-white text-sm rounded hover:bg-orange-700"
+            >
+              Create Newsletter
+            </button>
+            <button 
+              onClick={() => downloadHTML('programmatic-template.html')}
+              className="px-3 py-2 bg-gray-600 text-white text-sm rounded hover:bg-gray-700"
             >
               Download
             </button>
+          </div>
+        </div>
+      </div>
+      
+      <EmailTemplateBuilder />
+    </div>
+  );
+}
+```
+
+## Custom Styling and Branding
+
+Apply custom styling and branding to templates.
+
+```tsx
+import { EmailTemplateBuilder, useEmailTemplateBuilder, useEmailExport } from 'mailyon';
+
+function BrandedBuilder() {
+  const { template, updateTemplateSettings } = useEmailTemplateBuilder();
+  const { exportAsHTML, downloadHTML } = useEmailExport();
+
+  const applyBranding = (brandColor: string, fontFamily: string) => {
+    updateTemplateSettings({
+      width: '700px',
+      backgroundColor: brandColor,
+      fontFamily: fontFamily
+    });
+  };
+
+  const applyBlueTheme = () => {
+    applyBranding('#f0f9ff', 'Arial, sans-serif');
+  };
+
+  const applyGreenTheme = () => {
+    applyBranding('#f0fdf4', 'Georgia, serif');
+  };
+
+  const applyPurpleTheme = () => {
+    applyBranding('#faf5ff', 'Helvetica, sans-serif');
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="bg-white shadow-sm border-b p-4">
+        <div className="flex justify-between items-center">
+          <h1 className="text-xl font-semibold">Branded Email Builder</h1>
+          <div className="space-x-3">
             <button 
-              onClick={sendNewsletter}
-              className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+              onClick={applyBlueTheme}
+              className="px-3 py-2 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
             >
-              Send Newsletter
+              Blue Theme
+            </button>
+            <button 
+              onClick={applyGreenTheme}
+              className="px-3 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700"
+            >
+              Green Theme
+            </button>
+            <button 
+              onClick={applyPurpleTheme}
+              className="px-3 py-2 bg-purple-600 text-white text-sm rounded hover:bg-purple-700"
+            >
+              Purple Theme
+            </button>
+            <button 
+              onClick={() => downloadHTML('branded-template.html')}
+              className="px-3 py-2 bg-gray-600 text-white text-sm rounded hover:bg-gray-700"
+            >
+              Download
             </button>
           </div>
         </div>
@@ -281,322 +284,120 @@ function NewsletterBuilder() {
 }
 ```
 
-## E-commerce Transactional Emails
+## Template Validation and Error Handling
 
-Order confirmation and receipt emails.
+Validate templates and handle errors gracefully.
 
 ```tsx
-function OrderConfirmationBuilder() {
-  const { template, addComponent } = useEmailTemplateBuilder();
-  const { exportAsHTML } = useEmailExport();
+import { EmailTemplateBuilder, useEmailTemplateBuilder, useEmailExport, useEmailTemplateManager } from 'mailyon';
 
-  const createOrderConfirmation = (orderData) => {
-    // Clear existing components
-    template.components = [];
+function ValidationExample() {
+  const { template } = useEmailTemplateBuilder();
+  const { exportAsHTML, exportAsJSON } = useEmailExport();
+  const { validateTemplate, loadTemplateFromJSON } = useEmailTemplateManager();
 
-    // Add order confirmation components
-    addComponent({
-      id: Math.random().toString(36).substr(2, 9),
-      type: 'header',
-      props: {
-        title: 'Order Confirmation',
-        subtitle: `Order #${orderData.orderNumber}`,
-        backgroundColor: '#059669',
-        textColor: '#ffffff'
-      },
-      children: [],
-      style: {}
-    });
-
-    addComponent({
-      id: Math.random().toString(36).substr(2, 9),
-      type: 'text',
-      props: {
-        content: `Thank you for your order, ${orderData.customerName}! Your order has been confirmed and will be processed shortly.`,
-        fontSize: '16px',
-        textAlign: 'left',
-        color: '#374151'
-      },
-      children: [],
-      style: {}
-    });
-
-    // Add order details
-    addComponent({
-      id: Math.random().toString(36).substr(2, 9),
-      type: 'text',
-      props: {
-        content: `
-          <h3>Order Details:</h3>
-          <p><strong>Order Number:</strong> ${orderData.orderNumber}</p>
-          <p><strong>Total:</strong> $${orderData.total}</p>
-          <p><strong>Shipping Address:</strong> ${orderData.shippingAddress}</p>
-        `,
-        fontSize: '14px',
-        textAlign: 'left',
-        color: '#374151'
-      },
-      children: [],
-      style: {}
-    });
-
-    addComponent({
-      id: Math.random().toString(36).substr(2, 9),
-      type: 'button',
-      props: {
-        text: 'Track Your Order',
-        url: `${orderData.trackingUrl}`,
-        backgroundColor: '#3b82f6',
-        textColor: '#ffffff'
-      },
-      children: [],
-      style: {}
-    });
-  };
-
-  const sendOrderConfirmation = async (orderData) => {
-    createOrderConfirmation(orderData);
-    const html = exportAsHTML();
+  const validateCurrentTemplate = () => {
+    const validation = validateTemplate(template);
     
-    try {
-      await fetch('/api/emails/send-order-confirmation', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          html, 
-          to: orderData.customerEmail,
-          subject: `Order Confirmation #${orderData.orderNumber}`
-        })
-      });
-    } catch (error) {
-      console.error('Failed to send order confirmation:', error);
+    if (validation.isValid) {
+      alert('Template is valid! ✅');
+    } else {
+      alert(`Template has errors:\n${validation.errors.join('\n')}`);
     }
   };
 
-  return (
-    <div>
-      <div className="bg-white shadow-sm border-b p-4">
-        <h1 className="text-xl font-semibold">Order Confirmation Builder</h1>
-        <button 
-          onClick={() => createOrderConfirmation({
-            orderNumber: '12345',
-            customerName: 'John Doe',
-            total: '99.99',
-            shippingAddress: '123 Main St, City, State 12345',
-            trackingUrl: 'https://tracking.example.com/12345'
-          })}
-          className="mt-2 px-4 py-2 bg-green-600 text-white rounded"
-        >
-          Generate Sample Order
-        </button>
-      </div>
-      
-      <EmailTemplateBuilder />
-    </div>
-  );
-}
-```
-
-## Event Invitation System
-
-Create and send event invitations.
-
-```tsx
-function EventInvitationBuilder() {
-  const { template, addComponent } = useEmailTemplateBuilder();
-  const { exportAsHTML } = useEmailExport();
-
-  const createEventInvitation = (eventData) => {
-    addComponent({
-      id: Math.random().toString(36).substr(2, 9),
-      type: 'header',
-      props: {
-        title: eventData.eventName,
-        subtitle: 'You\'re Invited!',
-        backgroundColor: '#7c3aed',
-        textColor: '#ffffff'
-      },
-      children: [],
-      style: {}
-    });
-
-    addComponent({
-      id: Math.random().toString(36).substr(2, 9),
-      type: 'image',
-      props: {
-        src: eventData.eventImage,
-        alt: eventData.eventName,
-        width: '600px',
-        height: '300px',
-        align: 'center'
-      },
-      children: [],
-      style: {}
-    });
-
-    addComponent({
-      id: Math.random().toString(36).substr(2, 9),
-      type: 'text',
-      props: {
-        content: `
-          <h2>${eventData.eventName}</h2>
-          <p><strong>Date:</strong> ${eventData.date}</p>
-          <p><strong>Time:</strong> ${eventData.time}</p>
-          <p><strong>Location:</strong> ${eventData.location}</p>
-          <p>${eventData.description}</p>
-        `,
-        fontSize: '16px',
-        textAlign: 'center',
-        color: '#374151'
-      },
-      children: [],
-      style: {}
-    });
-
-    addComponent({
-      id: Math.random().toString(36).substr(2, 9),
-      type: 'button',
-      props: {
-        text: 'RSVP Now',
-        url: eventData.rsvpUrl,
-        backgroundColor: '#dc2626',
-        textColor: '#ffffff'
-      },
-      children: [],
-      style: {}
-    });
-  };
-
-  return (
-    <div>
-      <div className="bg-white shadow-sm border-b p-4">
-        <h1 className="text-xl font-semibold">Event Invitation Builder</h1>
-        <button 
-          onClick={() => createEventInvitation({
-            eventName: 'Annual Company Meeting',
-            eventImage: 'https://example.com/event-image.jpg',
-            date: 'March 15, 2024',
-            time: '2:00 PM - 5:00 PM',
-            location: 'Conference Center, 123 Business Ave',
-            description: 'Join us for our annual company meeting where we\'ll discuss the year ahead and celebrate our achievements.',
-            rsvpUrl: 'https://rsvp.example.com/meeting'
-          })}
-          className="mt-2 px-4 py-2 bg-purple-600 text-white rounded"
-        >
-          Create Sample Invitation
-        </button>
-      </div>
-      
-      <EmailTemplateBuilder />
-    </div>
-  );
-}
-```
-
-## Multi-tenant SaaS Platform
-
-Email builder for different clients with branding.
-
-```tsx
-function MultiTenantEmailBuilder() {
-  const [currentClient, setCurrentClient] = useState(null);
-  const [clients, setClients] = useState([]);
-  const { template, updateTemplateSettings } = useEmailTemplateBuilder();
-  const { exportAsHTML } = useEmailExport();
-
-  const loadClient = (client) => {
-    setCurrentClient(client);
+  const exportWithValidation = () => {
+    const validation = validateTemplate(template);
     
-    // Update template settings with client branding
-    updateTemplateSettings({
-      width: '700px',
-      backgroundColor: client.brandColor || '#ffffff',
-      fontFamily: client.fontFamily || 'Arial, sans-serif'
-    });
-  };
+    if (!validation.isValid) {
+      alert(`Cannot export template with errors:\n${validation.errors.join('\n')}`);
+      return;
+    }
 
-  const saveClientTemplate = async () => {
-    const html = exportAsHTML();
-    
     try {
-      await fetch(`/api/clients/${currentClient.id}/templates`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          html, 
-          template,
-          clientId: currentClient.id
-        })
-      });
-      alert('Template saved for client!');
+      const html = exportAsHTML();
+      const json = exportAsJSON();
+      
+      console.log('HTML Export:', html);
+      console.log('JSON Export:', json);
+      
+      alert('Template exported successfully! Check console for output.');
     } catch (error) {
-      console.error('Failed to save template:', error);
+      alert(`Export failed: ${error.message}`);
+    }
+  };
+
+  const loadTemplateFromString = () => {
+    const templateJson = prompt('Paste your template JSON:');
+    
+    if (templateJson) {
+      const success = loadTemplateFromJSON(templateJson);
+      
+      if (success) {
+        alert('Template loaded successfully!');
+      } else {
+        alert('Failed to load template. Please check the JSON format.');
+      }
     }
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Client Selector */}
       <div className="bg-white shadow-sm border-b p-4">
         <div className="flex justify-between items-center">
-          <div>
-            <h1 className="text-xl font-semibold">Multi-Client Email Builder</h1>
-            <select 
-              onChange={(e) => {
-                const client = clients.find(c => c.id === e.target.value);
-                if (client) loadClient(client);
-              }}
-              className="mt-2 px-3 py-2 border border-gray-300 rounded"
-            >
-              <option value="">Select a client</option>
-              {clients.map(client => (
-                <option key={client.id} value={client.id}>
-                  {client.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          
-          {currentClient && (
+          <h1 className="text-xl font-semibold">Template Validation</h1>
+          <div className="space-x-3">
             <button 
-              onClick={saveClientTemplate}
-              className="px-4 py-2 bg-blue-600 text-white rounded"
+              onClick={validateCurrentTemplate}
+              className="px-3 py-2 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
             >
-              Save for {currentClient.name}
+              Validate Template
             </button>
-          )}
+            <button 
+              onClick={exportWithValidation}
+              className="px-3 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700"
+            >
+              Export (with validation)
+            </button>
+            <button 
+              onClick={loadTemplateFromString}
+              className="px-3 py-2 bg-purple-600 text-white text-sm rounded hover:bg-purple-700"
+            >
+              Load from JSON
+            </button>
+          </div>
         </div>
       </div>
-
-      {currentClient && (
-        <div className="p-4">
-          <div className="bg-white rounded-lg shadow p-4 mb-4">
-            <h3 className="font-semibold">Client Branding</h3>
-            <p><strong>Name:</strong> {currentClient.name}</p>
-            <p><strong>Brand Color:</strong> {currentClient.brandColor}</p>
-            <p><strong>Font:</strong> {currentClient.fontFamily}</p>
-          </div>
-          
-          <EmailTemplateBuilder />
-        </div>
-      )}
+      
+      <EmailTemplateBuilder />
     </div>
   );
 }
 ```
 
-## Best Practices from Examples
+## Best Practices
 
-1. **Save templates** - Always provide a way to save work
-2. **Handle errors** - Wrap API calls in try-catch blocks
-3. **Provide feedback** - Show success/error messages to users
-4. **Auto-populate** - Use data to automatically create relevant content
-5. **Brand consistency** - Apply client branding to templates
-6. **Mobile-first** - Design emails that work on mobile devices
-7. **Test before sending** - Always preview emails before sending
+1. **Always validate templates** before exporting
+2. **Use localStorage** for simple template persistence
+3. **Handle errors gracefully** with try-catch blocks
+4. **Provide user feedback** for all actions
+5. **Use programmatic addition** for consistent templates
+6. **Apply branding** through template settings
+7. **Test exports** before using in production
+
+## Available Features
+
+- ✅ **Drag & Drop** - Visual component placement
+- ✅ **Export Functions** - HTML, JSON, MJML export
+- ✅ **Template Management** - Save/load from localStorage
+- ✅ **Programmatic Control** - Add components via hooks
+- ✅ **Custom Styling** - Apply branding and themes
+- ✅ **Validation** - Template structure validation
+- ✅ **History Management** - Undo/redo functionality
+- ✅ **Multi-format Export** - Download as files
 
 ## Next Steps
 
-- **[Integration](Integration)** - Learn advanced integration patterns
-- **[Hooks](Hooks)** - Understand programmatic control
-- **[Components](Components)** - Explore available email components
+- **[Hooks](Hooks)** - Learn about available hooks
+- **[Components](Components)** - Explore email components
+- **[Getting Started](Getting-Started)** - Basic setup guide
