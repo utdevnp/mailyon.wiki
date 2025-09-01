@@ -98,11 +98,12 @@ function TemplateManager() {
 Add components programmatically using the hooks.
 
 ```tsx
-import { EmailTemplateBuilder, useEmailTemplateBuilder, useEmailExport } from 'mailyon';
+import { EmailTemplateBuilder, useEmailTemplateBuilder, useEmailExport, useEmailTemplateManager } from 'mailyon';
 
 function ProgrammaticBuilder() {
-  const { template, addComponent, createNewTemplate } = useEmailTemplateBuilder();
+  const { template, addComponent } = useEmailTemplateBuilder();
   const { exportAsHTML, downloadHTML } = useEmailExport();
+  const { createNewTemplate } = useEmailTemplateManager();
 
   const addHeader = () => {
     addComponent({
