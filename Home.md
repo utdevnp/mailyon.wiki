@@ -29,43 +29,6 @@ function MyApp() {
 export default MyApp;
 ```
 
-### **Complete React Component Example**
-```tsx
-import React, { useState } from 'react';
-import { EmailTemplateBuilder, useEmailExport } from 'mailyon';
-
-function EmailBuilderApp() {
-  const [isBuilderOpen, setIsBuilderOpen] = useState(true);
-  
-  const handleSaveEmail = () => {
-    // Your save logic here
-    console.log('Email saved!');
-  };
-
-  return (
-    <div className="email-builder-app">
-      <header className="app-header">
-        <h1>Email Template Builder</h1>
-        <button onClick={handleSaveEmail}>
-          Save Email
-        </button>
-      </header>
-      
-      <main className="app-content">
-        {isBuilderOpen && (
-          <EmailTemplateBuilder 
-            className="builder-container"
-            style={{ height: 'calc(100vh - 80px)' }}
-          />
-        )}
-      </main>
-    </div>
-  );
-}
-
-export default EmailBuilderApp;
-```
-
 That's it! You now have a fully functional email builder integrated into your React app.
 
 ## 🎨 **What You Can Build**

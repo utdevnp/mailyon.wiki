@@ -2,6 +2,89 @@
 
 See how Mailyon is used in real applications. These examples show practical implementations for common email marketing scenarios.
 
+## Complete React Component Example
+
+A full-featured email builder component with state management and save functionality.
+
+```tsx
+import React, { useState } from 'react';
+import { EmailTemplateBuilder, useEmailExport } from 'mailyon';
+
+function EmailBuilderApp() {
+  const [isBuilderOpen, setIsBuilderOpen] = useState(true);
+  const [savedEmails, setSavedEmails] = useState([]);
+  
+  const handleSaveEmail = () => {
+    // Your save logic here
+    console.log('Email saved!');
+    // Add to saved emails list
+    setSavedEmails([...savedEmails, { id: Date.now(), name: 'New Email' }]);
+  };
+
+  const handleToggleBuilder = () => {
+    setIsBuilderOpen(!isBuilderOpen);
+  };
+
+  return (
+    <div className="email-builder-app">
+      <header className="app-header bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <h1 className="text-xl font-semibold text-gray-900">
+              Email Template Builder
+            </h1>
+            <div className="flex space-x-4">
+              <button 
+                onClick={handleToggleBuilder}
+                className="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
+              >
+                {isBuilderOpen ? 'Hide Builder' : 'Show Builder'}
+              </button>
+              <button 
+                onClick={handleSaveEmail}
+                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+              >
+                Save Email
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      
+      <main className="app-content">
+        {isBuilderOpen && (
+          <EmailTemplateBuilder 
+            className="builder-container"
+            style={{ height: 'calc(100vh - 80px)' }}
+          />
+        )}
+        
+        {!isBuilderOpen && (
+          <div className="flex items-center justify-center h-96">
+            <div className="text-center">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                Builder Hidden
+              </h2>
+              <p className="text-gray-600 mb-4">
+                Click "Show Builder" to start creating your email template.
+              </p>
+              <button 
+                onClick={handleToggleBuilder}
+                className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              >
+                Show Builder
+              </button>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default EmailBuilderApp;
+```
+
 ## Email Marketing Platform
 
 A complete email marketing platform with campaign management.
