@@ -7,18 +7,66 @@ Welcome to **Mailyon** - the comprehensive email template builder that lets you 
 ### **Installation**
 ```bash
 npm install mailyon
+npm install react-dnd react-dnd-html5-backend
 ```
 
 ### **Basic Usage**
 ```tsx
+import React from 'react';
 import { EmailTemplateBuilder } from 'mailyon';
 
 function MyApp() {
-  return <EmailTemplateBuilder />;
+  return (
+    <div className="app">
+      <h1>My Email Builder</h1>
+      <div style={{ height: '100vh' }}>
+        <EmailTemplateBuilder />
+      </div>
+    </div>
+  );
 }
+
+export default MyApp;
 ```
 
-That's it! You now have a fully functional email builder.
+### **Complete React Component Example**
+```tsx
+import React, { useState } from 'react';
+import { EmailTemplateBuilder, useEmailExport } from 'mailyon';
+
+function EmailBuilderApp() {
+  const [isBuilderOpen, setIsBuilderOpen] = useState(true);
+  
+  const handleSaveEmail = () => {
+    // Your save logic here
+    console.log('Email saved!');
+  };
+
+  return (
+    <div className="email-builder-app">
+      <header className="app-header">
+        <h1>Email Template Builder</h1>
+        <button onClick={handleSaveEmail}>
+          Save Email
+        </button>
+      </header>
+      
+      <main className="app-content">
+        {isBuilderOpen && (
+          <EmailTemplateBuilder 
+            className="builder-container"
+            style={{ height: 'calc(100vh - 80px)' }}
+          />
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default EmailBuilderApp;
+```
+
+That's it! You now have a fully functional email builder integrated into your React app.
 
 ## 🎨 **What You Can Build**
 
