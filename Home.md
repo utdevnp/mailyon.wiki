@@ -55,7 +55,7 @@ That's it! You now have a fully functional email builder integrated into your Re
 ## ✨ **Key Features**
 
 - **🎯 Drag & Drop** - Simply drag components to build your email
-- **🎨 Real-time Preview** - See changes instantly as you build
+- **🎨 True-to-Export Preview** - Desktop and mobile views render the exact HTML your email export produces
 - **📱 Responsive Design** - Works perfectly on desktop and mobile
 - **🎨 Customizable** - Change colors, text, sizes, and more
 - **💾 Export Options** - Get HTML, MJML, or JSON code

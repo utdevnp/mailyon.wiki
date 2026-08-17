@@ -566,7 +566,7 @@ try {
 
 - **`updateComponent(id, updates)`** - Modify existing component
 - **`deleteComponent(id)`** - Remove component
-- **`duplicateComponent(id)`** - Copy component
+- **`duplicateComponent(id)`** - Duplicate a component and insert the copy right after the original, at the same level (root or inside a column)
 - **`moveComponent(id, newIndex)`** - Reorder components
 - **`insertComponentAt(type, index, props)`** - Insert at specific position
 
